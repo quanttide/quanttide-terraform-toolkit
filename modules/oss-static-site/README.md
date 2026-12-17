@@ -21,7 +21,7 @@
 
 ```hcl
 module "site" {
-  source = "git::https://github.com/quanttide/quanttide-terraform-toolkit.git//packages/terraform/modules/oss-static-site?ref=main"
+  source = "git::https://github.com/quanttide/quanttide-terraform-toolkit.git//modules/oss-static-site?ref=main"
 
   bucket         = "example-site"
   error_document = "404.html"

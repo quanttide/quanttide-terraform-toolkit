@@ -8,13 +8,13 @@
 
 - 聚合：范畴轴 `categories/quanttide-toolkit` 的 `adapters/quanttide-terraform-toolkit`
 
-## 包清单
+## 模块清单
 
-按工具分置于 `packages/`：
+模块按 Terraform 社区习惯置于 `modules/`：
 
-| 工具 | 包 | 说明 |
-|:--|:--|:--|
-| Terraform | [`packages/terraform`](packages/terraform) | 可复用 Terraform 模块（当前含 `oss-static-site`） |
+| 模块 | 说明 |
+|:--|:--|
+| [`modules/oss-static-site`](modules/oss-static-site) | 阿里云 OSS 静态网站托管桶：website 托管、关闭阻止公共访问、公共读 ACL |
 
 ## 许可
 
