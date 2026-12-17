@@ -29,6 +29,7 @@
 | `function_name` | FC 函数名 |
 | `role_arn` | FC 默认角色 ARN |
 | `trigger_url` | HTTP 触发器 URL |
+| `http_url` | HTTP 触发器公网地址（url_internet） |
 
 ## 使用
 
