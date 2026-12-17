@@ -12,9 +12,9 @@
 
 模块按 Terraform 社区习惯置于 `modules/`：
 
-| 模块 | 说明 |
-|:--|:--|
-| [`modules/oss-static-site`](modules/oss-static-site) | 阿里云 OSS 静态网站托管桶：website 托管、关闭阻止公共访问、公共读 ACL |
+| 模块 | 版本 | 说明 |
+|:--|:--|:--|
+| [`aliyun-oss-static-site`](modules/aliyun-oss-static-site) | 0.1.0 | 阿里云 OSS 静态网站托管桶：website 托管、关闭阻止公共访问、公共读 ACL |
 
 ## 许可
 

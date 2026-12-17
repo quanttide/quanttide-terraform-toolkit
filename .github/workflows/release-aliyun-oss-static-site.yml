@@ -1,0 +1,69 @@
+name: release-aliyun-oss-static-site
+
+on:
+  push:
+    tags:
+      - 'aliyun-oss-static-site/v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to process, for example aliyun-oss-static-site/v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.15.8'
+
+      - name: validate release metadata
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          case "$RELEASE_TAG" in
+            aliyun-oss-static-site/v*) ;;
+            *) echo "expected an aliyun-oss-static-site/vX.Y.Z tag, got $RELEASE_TAG" >&2; exit 1 ;;
+          esac
+
+          VERSION="${RELEASE_TAG#aliyun-oss-static-site/v}"
+          grep -Eq "^## \[v?${VERSION//./\.}\]" modules/aliyun-oss-static-site/CHANGELOG.md
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+
+  github-release:
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: ensure GitHub Release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "$RELEASE_TAG" --generate-notes
+
+      - name: mark prerelease when applicable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          VERSION="${RELEASE_TAG#aliyun-oss-static-site/v}"
+          case "$VERSION" in
+            *-alpha.*|*-beta.*|*-rc.*)
+              gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --prerelease
+              ;;
+          esac

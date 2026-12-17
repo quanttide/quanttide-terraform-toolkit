@@ -1,4 +1,4 @@
-# oss-static-site
+# aliyun-oss-static-site
 
 阿里云 OSS 静态网站托管桶模块。创建桶并配置 website 托管，关闭“阻止公共访问”，设置公共读 ACL。ACL 显式依赖 `public_access_block`，避免两者同批创建时 ACL 停留在 private。
 
@@ -21,7 +21,7 @@
 
 ```hcl
 module "site" {
-  source = "git::https://github.com/quanttide/quanttide-terraform-toolkit.git//modules/oss-static-site?ref=main"
+  source = "git::https://github.com/quanttide/quanttide-terraform-toolkit.git//modules/aliyun-oss-static-site?ref=aliyun-oss-static-site/v0.1.0"
 
   bucket         = "example-site"
   error_document = "404.html"
@@ -32,7 +32,7 @@ module "site" {
 }
 ```
 
-产品仓引用时把 `ref` 固定到发布 tag（如 `terraform/v0.1.0`），不跟随 `main` 漂移。
+`ref` 固定到模块 tag；升级模块时修改 tag 并重新 plan。
 
 ## 许可
 
