@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `aliyun-fc-service` 0.2.1：HTTP 触发器补齐 `PATCH` 并忽略 `log_config` 默认回填。
 - `aliyun-fc-service` 0.2.0：新增 `http_url` 输出。
 - `aliyun-static-site` 0.3.0：新增 `bucket_acl` 变量并在根路径改写配置补 `sequence`。
 - `aliyun-static-site` 0.2.0：新增 `index_document`、`error_document`、`spa_fallback_source_url` 变量。

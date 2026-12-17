@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Fixed
+
+- HTTP 触发器补齐 `PATCH` 方法并显式设置 `disableURLInternet = false`，与已有 FC 触发器保持一致。
+- 函数忽略 `log_config` 的平台默认回填，避免无意义的永久 diff。
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

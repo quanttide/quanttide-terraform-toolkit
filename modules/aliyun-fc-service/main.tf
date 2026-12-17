@@ -66,6 +66,10 @@ resource "alicloud_fcv3_function" "this" {
     project     = var.project
     environment = var.environment
   }
+
+  lifecycle {
+    ignore_changes = [log_config]
+  }
 }
 
 # HTTP 触发器：使服务可直接访问（后续由系统级 API 网关统一接入，保留为直连通道）
@@ -75,7 +79,8 @@ resource "alicloud_fcv3_trigger" "http" {
   trigger_type  = "http"
   qualifier     = "LATEST"
   trigger_config = jsonencode({
-    authType = "anonymous"
-    methods  = ["GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS"]
+    authType           = "anonymous"
+    disableURLInternet = false
+    methods            = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
   })
 }
