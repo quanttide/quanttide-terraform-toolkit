@@ -78,3 +78,9 @@ variable "spa_fallback_source_url" {
   type        = string
   default     = "^/(?!index\\.html$|assets/|vite\\.svg$).*"
 }
+
+variable "bucket_acl" {
+  description = "OSS 桶 ACL；留空时不单独管理，设为 private / public-read 时创建 ACL 资源"
+  type        = string
+  default     = ""
+}

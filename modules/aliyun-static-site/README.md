@@ -20,6 +20,7 @@
 | `index_document` | `string` | 否 | `index.html` | 网站默认首页 |
 | `error_document` | `string` | 否 | `index.html` | 网站错误页 |
 | `spa_fallback_source_url` | `string` | 否 | 见模块默认值 | SPA 回退改写的源路径正则；设为 `^/$` 时只改写根路径 |
+| `bucket_acl` | `string` | 否 | `""` | OSS 桶 ACL；留空不单独管理，接管已有桶时可设为 `private` |
 
 ## 输出
 

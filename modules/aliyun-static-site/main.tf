@@ -37,6 +37,13 @@ resource "alicloud_oss_bucket" "this" {
   }
 }
 
+# ── OSS 桶 ACL（可选；接管已有桶时显式设置，如 private） ──────────────
+resource "alicloud_oss_bucket_acl" "this" {
+  count  = var.bucket_acl == "" ? 0 : 1
+  bucket = alicloud_oss_bucket.this.bucket
+  acl    = var.bucket_acl
+}
+
 # ── CDN 域名 ────────────────────────────────────────────────────────
 resource "alicloud_cdn_domain_new" "this" {
   domain_name = var.domain
@@ -86,6 +93,10 @@ resource "alicloud_cdn_domain_config" "spa_fallback" {
   function_args {
     arg_name  = "flag"
     arg_value = "break"
+  }
+  function_args {
+    arg_name  = "sequence"
+    arg_value = "1"
   }
 }
 
