@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 移除已由 `aliyun-static-site` 取代的 `aliyun-oss-static-site` 模块目录（旧 tag 保留）。
 - `aliyun-fc-service` 0.2.1：HTTP 触发器补齐 `PATCH` 并忽略 `log_config` 默认回填。
 - `aliyun-fc-service` 0.2.0：新增 `http_url` 输出。
 - `aliyun-static-site` 0.3.0：新增 `bucket_acl` 变量并在根路径改写配置补 `sequence`。
