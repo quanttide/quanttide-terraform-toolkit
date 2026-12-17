@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 迁入 `aliyun-static-site`、`aliyun-fc-service`、`aliyun-cdn-auth` 模块（来自 `quanttide-platform` 的 `static-site` / `fc` / `cdn-auth`）。
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
