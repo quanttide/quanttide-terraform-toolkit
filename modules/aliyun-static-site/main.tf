@@ -30,10 +30,10 @@ resource "alicloud_oss_bucket" "this" {
     environment = var.environment
   }
 
-  # 静态网站托管：index.html 为入口
+  # 静态网站托管
   website {
-    index_document = "index.html"
-    error_document = "index.html"
+    index_document = var.index_document
+    error_document = var.error_document
   }
 }
 
@@ -77,7 +77,7 @@ resource "alicloud_cdn_domain_config" "spa_fallback" {
   function_name = "back_to_origin_url_rewrite"
   function_args {
     arg_name  = "source_url"
-    arg_value = "^/(?!index\\.html$|assets/|vite\\.svg$).*"
+    arg_value = var.spa_fallback_source_url
   }
   function_args {
     arg_name  = "target_url"

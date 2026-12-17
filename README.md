@@ -14,7 +14,7 @@
 
 | 模块 | 版本 | 说明 |
 |:--|:--|:--|
-| [`aliyun-static-site`](modules/aliyun-static-site) | 0.1.0 | 完整静态站：OSS 桶、CDN、DNS、SPA 回退与 HTTPS |
+| [`aliyun-static-site`](modules/aliyun-static-site) | 0.2.0 | 完整静态站：OSS 桶、CDN、DNS、SPA 回退与 HTTPS |
 | [`aliyun-oss-static-site`](modules/aliyun-oss-static-site) | 0.1.0 | 最小 OSS 静态网站桶（保留兼容，新站点用 `aliyun-static-site`） |
 | [`aliyun-fc-service`](modules/aliyun-fc-service) | 0.1.0 | FC 3.0 函数、角色、HTTP 触发器 |
 | [`aliyun-cdn-auth`](modules/aliyun-cdn-auth) | 0.1.0 | 账号级 CDN 回源私有 OSS 授权（每账号调用一次） |

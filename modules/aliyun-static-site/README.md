@@ -17,6 +17,9 @@
 | `enable_spa_fallback` | `bool` | 否 | `true` | 是否配置 SPA 回退改写 |
 | `enable_private_back` | `bool` | 否 | `true` | 是否开启私有 OSS 回源鉴权 |
 | `enable_https` | `bool` | 否 | `true` | 是否强制 HTTPS |
+| `index_document` | `string` | 否 | `index.html` | 网站默认首页 |
+| `error_document` | `string` | 否 | `index.html` | 网站错误页 |
+| `spa_fallback_source_url` | `string` | 否 | 见模块默认值 | SPA 回退改写的源路径正则；设为 `^/$` 时只改写根路径 |
 
 ## 输出
 

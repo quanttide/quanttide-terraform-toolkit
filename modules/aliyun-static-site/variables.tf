@@ -60,3 +60,21 @@ variable "enable_https" {
   type        = bool
   default     = true
 }
+
+variable "index_document" {
+  description = "静态网站默认首页"
+  type        = string
+  default     = "index.html"
+}
+
+variable "error_document" {
+  description = "静态网站错误页"
+  type        = string
+  default     = "index.html"
+}
+
+variable "spa_fallback_source_url" {
+  description = "SPA 回退改写匹配的源路径正则"
+  type        = string
+  default     = "^/(?!index\\.html$|assets/|vite\\.svg$).*"
+}
